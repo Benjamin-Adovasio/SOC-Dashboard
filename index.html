@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#07111f" />
+  <title>Adovasio SOC Command Center</title>
+  <link rel="icon" href="assets/img/round_icon.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <div class="grid-overlay"></div>
+
+  <main class="shell">
+    <header class="topbar glass">
+      <section class="brand-wrap">
+        <img src="assets/img/round_icon.png" alt="Adovasio Technology LLC" class="brand-icon" />
+        <div>
+          <p class="eyebrow">Adovasio Technology LLC</p>
+          <h1>Security Operations Command</h1>
+        </div>
+      </section>
+      <section class="status-strip">
+        <div class="status-pill hot"><span></span>Threat Level: Elevated</div>
+        <div class="status-pill"><span></span><strong id="clock">--:--:--</strong></div>
+        <div class="status-pill"><span></span>soc.adovasio</div>
+      </section>
+    </header>
+
+    <section class="hero glass">
+      <div class="hero-copy">
+        <p class="eyebrow">Unified Homelab Visibility</p>
+        <h2>Live infrastructure, network, identity, print, storage, camera, and automation posture.</h2>
+        <p class="muted">Designed for your Windows Hyper-V core, Sophos XG edge, Authentik SSO, Nextcloud, PaperCut, Home Assistant, Immich, Blue Iris, DNS/DHCP, and camera VLAN environment.</p>
+        <div class="hero-actions">
+          <a href="#incidents" class="btn primary">Open Incident Console</a>
+          <a href="#services" class="btn ghost">Service Matrix</a>
+        </div>
+      </div>
+      <div class="radar-card">
+        <div class="radar">
+          <div class="sweep"></div>
+          <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="dot d4"></span>
+        </div>
+        <div class="radar-caption">
+          <b>Perimeter Scan</b>
+          <span>Cloudflare → Sophos WAF → Internal Apps</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <article class="kpi glass"><p>WAN Health</p><h3>987 Mbps</h3><span class="trend up">+ stable</span></article>
+      <article class="kpi glass"><p>Protected Services</p><h3>18</h3><span class="trend up">SSO/WAF active</span></article>
+      <article class="kpi glass"><p>VLANs Monitored</p><h3>6</h3><span class="trend warn">2 exceptions</span></article>
+      <article class="kpi glass"><p>Open Incidents</p><h3 id="incident-count">4</h3><span class="trend danger">needs review</span></article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel glass map-panel">
+        <div class="panel-head"><div><p class="eyebrow">Network Fabric</p><h3>Segment Topology</h3></div><span class="badge live">LIVE</span></div>
+        <div class="network-map">
+          <div class="node edge"><b>Cloudflare</b><span>DNS / Proxy</span></div>
+          <div class="node firewall"><b>Sophos XG</b><span>WAF / VPN / Rules</span></div>
+          <div class="node core"><b>Hyper-V Core</b><span>Windows Host</span></div>
+          <div class="node service s1"><b>Servers</b><span>172.16.x</span></div>
+          <div class="node service s2"><b>Wi-Fi</b><span>Clients / Eero</span></div>
+          <div class="node service s3"><b>Cameras</b><span>Blue Iris</span></div>
+          <div class="node service s4"><b>Printers</b><span>PaperCut</span></div>
+          <svg viewBox="0 0 800 360" preserveAspectRatio="none" class="lines" aria-hidden="true">
+            <path d="M95 75 C230 70 250 75 375 75"/><path d="M455 75 C555 75 580 80 705 75"/>
+            <path d="M705 120 C705 190 610 230 520 265"/><path d="M705 120 C650 180 455 195 345 265"/>
+            <path d="M705 120 C710 210 660 260 655 305"/><path d="M705 120 C595 130 190 160 160 268"/>
+          </svg>
+        </div>
+      </article>
+
+      <article class="panel glass" id="incidents">
+        <div class="panel-head"><div><p class="eyebrow">Incident Console</p><h3>Priority Queue</h3></div><span class="badge warn">4 Active</span></div>
+        <div class="incident-list" id="incident-list"></div>
+      </article>
+
+      <article class="panel glass services-panel" id="services">
+        <div class="panel-head"><div><p class="eyebrow">Application Layer</p><h3>Service Matrix</h3></div><span class="badge live">18 Checks</span></div>
+        <div class="service-grid" id="service-grid"></div>
+      </article>
+
+      <article class="panel glass">
+        <div class="panel-head"><div><p class="eyebrow">Identity Plane</p><h3>Authentik / Access</h3></div><span class="badge">SSO</span></div>
+        <div class="meter-block">
+          <div class="ring"><span>96%</span></div>
+          <div>
+            <h4>Policy Compliance</h4>
+            <p class="muted">LDAP, RADIUS, proxy outposts, and application assignments are tracked here.</p>
+          </div>
+        </div>
+        <div class="mini-bars">
+          <span style="--h:72%"></span><span style="--h:48%"></span><span style="--h:88%"></span><span style="--h:64%"></span><span style="--h:92%"></span><span style="--h:55%"></span>
+        </div>
+      </article>
+
+      <article class="panel glass">
+        <div class="panel-head"><div><p class="eyebrow">Physical Security</p><h3>Blue Iris / Cameras</h3></div><span class="badge warn">2 Wi-Fi Cams</span></div>
+        <div class="camera-wall">
+          <div><span>CAM-01</span></div><div><span>CAM-02</span></div><div><span>CAM-03</span></div><div><span>UPSTAIRS</span></div>
+        </div>
+        <p class="muted small">Recommended live integration: embed Blue Iris JPEG/HLS snapshots behind Authentik proxy.</p>
+      </article>
+
+      <article class="panel glass">
+        <div class="panel-head"><div><p class="eyebrow">Automation Core</p><h3>Home Assistant</h3></div><span class="badge live">Online</span></div>
+        <div class="automation-feed" id="automation-feed"></div>
+      </article>
+    </section>
+
+    <section class="wide-grid">
+      <article class="panel glass">
+        <div class="panel-head"><div><p class="eyebrow">Traffic Intelligence</p><h3>Inter-VLAN / WAN Flow</h3></div><span class="badge">24h</span></div>
+        <canvas id="trafficChart" height="110"></canvas>
+      </article>
+      <article class="panel glass">
+        <div class="panel-head"><div><p class="eyebrow">Runbook</p><h3>Recommended Actions</h3></div><span class="badge danger">SOC</span></div>
+        <ol class="runbook">
+          <li>Review camera VLAN exceptions for Wi-Fi-hosted cameras and pin firewall rules to Blue Iris only.</li>
+          <li>Expose this dashboard internally through Authentik proxy before publishing externally.</li>
+          <li>Wire service cards to Uptime Kuma, Home Assistant REST API, PaperCut status, and Sophos syslog.</li>
+          <li>Send firewall, Windows DHCP/DNS, Authentik, and Crafty logs into a central collector for true SOC correlation.</li>
+        </ol>
+      </article>
+    </section>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
