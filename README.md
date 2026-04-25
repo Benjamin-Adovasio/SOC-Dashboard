@@ -1,6 +1,6 @@
 # Adovasio SOC Dashboard
 
-Static cinematic SOC dashboard for `soc.adovasio` / `soc.adovasio.com`.
+Static cinematic SOC dashboard for `soc.adovasio.com`.
 
 ## Files
 
