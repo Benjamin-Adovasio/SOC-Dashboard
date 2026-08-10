@@ -36,9 +36,24 @@ Example Apache vhost:
 </VirtualHost>
 ```
 
-Then:
+The shared-footer `Alias`, SSI processing, asset access, and cache behavior are
+owned by the main-site repository in:
+
+`Main-Site/apache/adovasio-shared-footer.conf`
+
+As a one-time global Apache prerequisite, adjust the canonical file's `Define`
+paths for the deployed checkouts, install or symlink that exact file into
+Apache's `conf-available` directory, and enable it with `a2enconf`. Follow
+`Main-Site/apache/README.md`; do not copy the shared directives into this
+repository or the SOC virtual host. `index.html` consumes the canonical SSI
+fragments, so pulling a footer update in Main-Site updates this site without a
+SOC deployment.
+
+After the canonical shared configuration and the SOC site are enabled, reload
+Apache:
 
 ```bash
+sudo a2enconf adovasio-shared-footer
 sudo a2ensite soc.adovasio.conf
 sudo systemctl reload apache2
 ```
